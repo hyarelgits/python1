@@ -1,0 +1,37 @@
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+
+# Load dataset
+df = pd.read_csv("sales.csv")
+
+# Example:
+# customer,item,price,target
+
+# Features
+X = df[['price']]
+
+# Target column
+y = df['target']
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+# Logistic Regression
+model1 = LogisticRegression()
+model1.fit(X_train, y_train)
+
+print("Logistic:", model1.score(X_test, y_test))
+
+# Random Forest
+model2 = RandomForestClassifier()
+model2.fit(X_train, y_train)
+
+print("Random Forest:", model2.score(X_test, y_test))
